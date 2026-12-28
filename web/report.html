@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SupportDesk AI · Ticket review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#142d3e;font:18px/1.5 system-ui}header{background:#102c3c;color:white;padding:22px 6%;display:flex;align-items:center;gap:14px}header b{font-size:23px}header span{margin-left:auto;color:#b4dfdc}header i{font:700 24px system-ui;background:#68e3c7;color:#0b3942;border-radius:11px;padding:4px 12px}main{max-width:1380px;margin:auto;padding:44px 4%}h1{font-size:42px;margin:0;letter-spacing:-1.6px}p{margin:7px 0 24px;color:#546b7a}.layout{display:grid;grid-template-columns:31% 1fr;gap:26px}article,button{border:1px solid #d9e2e5;border-radius:15px;background:#fff}article{padding:32px}button{cursor:pointer;display:block;width:100%;padding:20px;text-align:left;font:inherit;color:inherit;margin-bottom:12px}button[aria-pressed=true]{background:#e0f7f3;border:2px solid #087d72;padding:19px}small{display:block;font-size:13px;font-weight:700;color:#487081;text-transform:uppercase;letter-spacing:1.3px}button strong{display:block;margin:8px 0;font-size:19px}mark{display:inline-block;border-radius:7px;background:#ffefce;color:#7a4503;padding:4px 12px;font-size:15px;font-weight:650}blockquote{margin:10px 0 25px;font-size:23px;line-height:1.4}section{background:#f2f7fa;border-radius:12px;padding:22px;margin:15px 0 25px}section p{margin-bottom:4px;color:#16384a}.stats{display:flex;gap:40px;flex-wrap:wrap}.stats b{font-size:26px}code{font-size:14px}details{margin-top:20px}summary{cursor:pointer;color:#086b65}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}@media(max-width:800px){.layout{display:block}header span{font-size:12px}.stats{gap:12px}article{padding:18px}}
+</style>
+<header><i>S</i><b>SupportDesk AI</b><span>Amazon Nova Micro &nbsp; / &nbsp; us-east-1</span></header>
+<main><h1>Ticket review</h1><p>Captured API responses · Synthetic tickets · Drafts stay on this device</p>
+<div class="layout"><nav></nav><article><small>Customer message</small><blockquote></blockquote><mark>Awaiting human review</mark>
+<section><small>Suggested reply</small><p></p></section>
+<div class="stats"></div><hr style="border:0;border-top:1px solid #dee6eb;margin:24px 0"><small>Lambda request ID</small><code></code>
+<details><summary>View response data</summary><pre></pre></details></article></div></main>
+<script>
+const rows=/*DATA*/;
+const $=q=>document.querySelector(q);
+function add(parent,tag,text){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function select(i){
+const r=rows[i];
+document.querySelectorAll("button").forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
+$("blockquote").textContent=r.ticket;$("section p").textContent=r.suggestedResponse;$("code").textContent=r.requestId;
+$(".stats").replaceChildren();
+for(let [key,value] of Object.entries({"Input tokens":r.inputTokens,"Output tokens":r.outputTokens,"Round trip":r.ms+" ms"})){
+let item=add($(".stats"),"div","");add(item,"small",key);add(item,"b",value)}
+$("pre").textContent=JSON.stringify(r,null,2)}
+rows.forEach((r,i)=>{let b=add($("nav"),"button","");add(b,"small","Ticket "+String(i+1).padStart(2,"0"));add(b,"strong",r.category);add(b,"span",r.priority+" priority");b.onclick=()=>select(i)});
+select(0)
+</script></html>
