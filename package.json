@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1"
+  },
+  "name": "supportdesk-lab",
+  "version": "1.0.0"
+}
