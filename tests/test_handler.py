@@ -67,3 +67,12 @@ def test_write_error():
     result = h.process('{"ticket":"test"}',"id",Mock(return_value=(fields,usage)),
                        Mock(side_effect=h.BotoCoreError()))
     assert result["statusCode"] == 502
+
+
+def test_model_cannot_waive_review():
+    runtime = fake(dict(fields, requiresHumanReview=False))
+    save = Mock()
+    result = h.process('{"ticket":"check my order"}', "id",
+                       lambda text: h.classify(text, runtime), save)
+    assert result["statusCode"] == 502
+    save.assert_not_called()
