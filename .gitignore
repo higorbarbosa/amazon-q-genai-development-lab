@@ -8,3 +8,5 @@ cdk.out/
 template.json
 run.json
 .DS_Store
+supportdesk.html
+/review-*.png
