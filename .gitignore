@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+*.pyc
+__pycache__/
+.coverage
+.pytest_cache/
+cdk.out/
+template.json
+run.json
+.DS_Store
