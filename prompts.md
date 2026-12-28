@@ -45,3 +45,13 @@ Use uma cópia descartável de [triage.py](starter/triage.py). Compartilhe apena
 > Corrija somente requirements.md. O modelo pode devolver exatamente três campos, category, priority e suggestedResponse. Em todo sucesso, a aplicação adiciona requiresHumanReview=true. Rejeite saídas com campos extras, inclusive requiresHumanReview. Atualize os critérios de teste, sem terminal nem implementação. Pare nos requisitos.
 
 [Reviewed specification / Especificação revisada](specs/requirements.md) · [Reference tests / Testes de referência](tests/test_handler.py)
+
+## Amazon Q · Follow-up / Revisão
+
+> In at most 70 words, correct your cost and latency claim. State exactly what the offline test proves and what still needs live measurements. No tools.
+
+> Em até 70 palavras, corrija a afirmação sobre custo e latência. Indique o que o teste local comprova e o que exige medições reais. Não use ferramentas.
+
+> Write only the corrected triage function, no markdown commentary, maximum 7 lines. Raise ValueError before inference for blank or non-string input. Return category and priority only. No tools.
+
+> Escreva somente a função triage corrigida, sem comentários em Markdown, em até sete linhas. Gere ValueError antes da inferência se a entrada estiver em branco ou não for texto. Retorne somente categoria e prioridade. Não use ferramentas.
