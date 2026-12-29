@@ -48,11 +48,26 @@ O protótipo consulta o modelo uma vez para descobrir a categoria e outra para d
 
 ### 1. Reproduza o problema
 
+#### Conhecendo a estrutura do projeto
+
+📂 **amazon-q-genai-development-lab/**<br>
+├─ 📄 [`starter/triage.py`](starter/triage.py) — regra de triagem a revisar<br>
+├─ 📄 [`starter/check_review.py`](starter/check_review.py) — testes de regressão<br>
+└─ 📄 [`code/stack.js`](code/stack.js) — infraestrutura em CDK
+
+☁️ **O que será criado** · `lab.py deploy` — O API Gateway recebe chamados, a Lambda usa o Bedrock para classificá-los e o DynamoDB guarda as decisões.
+
 No computador, abra um terminal e crie duas cópias descartáveis. Cada ferramenta vai receber o mesmo arquivo, sem acesso à resposta de referência. No Windows, use o Git Bash.
 
 ```bash
 git clone https://github.com/higorbarbosa/amazon-q-genai-development-lab.git
 cd amazon-q-genai-development-lab
+ls -1
+```
+
+Confira se a listagem inclui `starter`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 mkdir ../q-lab ../kiro-lab
 cp starter/triage.py ../q-lab/
 cp starter/triage.py ../kiro-lab/

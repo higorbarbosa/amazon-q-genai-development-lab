@@ -48,11 +48,26 @@ The prototype asks for the category and priority separately. Both calls receive 
 
 ### 1. Reproduce the problem
 
+#### Explore the project
+
+📂 **amazon-q-genai-development-lab/**<br>
+├─ 📄 [`starter/triage.py`](starter/triage.py) — triage rule to review<br>
+├─ 📄 [`starter/check_review.py`](starter/check_review.py) — regression checks<br>
+└─ 📄 [`code/stack.js`](code/stack.js) — CDK infrastructure
+
+☁️ **What gets created** · `lab.py deploy` — API Gateway receives tickets, Lambda classifies them with Bedrock and DynamoDB stores the decisions.
+
 On your computer, open a shell and make two disposable copies. Start both tools from the same file so neither can read the reference answer. On Windows use Git Bash.
 
 ```bash
 git clone https://github.com/higorbarbosa/amazon-q-genai-development-lab.git
 cd amazon-q-genai-development-lab
+ls -1
+```
+
+Check that the listing includes `starter`. If it’s missing, check your directory with `pwd` before continuing.
+
+```bash
 mkdir ../q-lab ../kiro-lab
 cp starter/triage.py ../q-lab/
 cp starter/triage.py ../kiro-lab/
