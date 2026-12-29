@@ -4,15 +4,17 @@
 
 When you add a language model to a feature, the first working response is often the easy part. The interesting conversations happen in code review. How many times did we call the model? What did we log? Who can decide that a reply is ready to send?
 
-We'll take a six-line Python function through that review. Try a focused change with Amazon Q Developer in VS Code, then describe the same change as a specification in Kiro. Run the tests before you deploy the reference solution and see which assumptions survive a real call to Amazon Bedrock.
+We’ll compare two ways to review a six-line function. In VS Code, we’ll ask Amazon Q Developer for a focused change. In Kiro, we’ll write a specification and use tests to compare the results before deploying the reference solution.
 
 **Intermediate · 40–60 min · us-east-1 · Standalone lab**
 
-## The use case
+## Meet SupportDesk AI
 
-At SupportDesk AI, an agent reads each incoming ticket, chooses a queue and decides how quickly someone should respond. A customer writes, “My order was due yesterday. I travel tomorrow and need it before I leave.” The delivery team needs to see that deadline. The customer needs an accurate update.
+SupportDesk AI is a ticket triage prototype. It suggests a queue, a priority and a draft reply. A support agent checks the facts before sending anything to the customer.
 
-The prototype asks for the category and priority separately. Both calls receive the same message. Worse, the prototype prints the message. We'll get the two decisions and a draft reply in one request. A person reviews the draft because the model has no connection to order tracking.
+Consider this ticket. “My order was due yesterday. I travel tomorrow and need it before I leave.” How do you flag the deadline without promising a delivery date the application can’t verify?
+
+The prototype calls the model twice and prints the customer’s message. Can we make one call and keep the message out of the logs?
 
 ## Architecture and request flow
 
@@ -55,7 +57,9 @@ The prototype asks for the category and priority separately. Both calls receive 
 ├─ 📄 [`starter/check_review.py`](starter/check_review.py) — regression checks<br>
 └─ 📄 [`code/stack.js`](code/stack.js) — CDK infrastructure
 
-☁️ **What gets created** · `lab.py deploy` — API Gateway receives tickets, Lambda classifies them with Bedrock and DynamoDB stores the decisions.
+☁️ **What will we create on AWS?**
+
+Deployment starts with `lab.py deploy`. API Gateway receives tickets, Lambda classifies them with Bedrock and DynamoDB stores the decisions.
 
 On your computer, open a shell and make two disposable copies. Start both tools from the same file so neither can read the reference answer. On Windows use Git Bash.
 

@@ -4,15 +4,17 @@
 
 Quando a gente incorpora um modelo de linguagem a uma aplicação, conseguir a primeira resposta costuma ser a parte mais simples. As melhores perguntas aparecem na revisão do código. Quantas vezes chamamos o modelo? O que foi parar nos logs? Quem decide se a resposta já pode ir para o cliente?
 
-Vamos revisar uma função Python de seis linhas. Primeiro, experimente uma alteração pontual com o Amazon Q Developer no VS Code. Depois, descreva a mesma mudança como uma especificação no Kiro. Antes de publicar a solução de referência, rode os testes. Na última etapa, vamos conferir o que acontece quando o Amazon Bedrock responde de verdade.
+Vamos comparar dois jeitos de revisar uma função de seis linhas. No VS Code, pediremos uma mudança pontual ao Amazon Q Developer. No Kiro, vamos escrever uma especificação e usar testes para comparar os resultados antes de implantar a solução de referência.
 
 **Intermediário · 40 a 60 min · us-east-1 · Laboratório independente**
 
-## Caso de uso
+## Conhecendo o SupportDesk AI
 
-No SupportDesk AI, um atendente lê cada chamado, escolhe a fila e define a urgência. Um cliente escreve que o pedido deveria ter chegado ontem e que viaja amanhã. A equipe de entregas precisa enxergar esse prazo. O cliente precisa de uma informação confiável sobre o pedido.
+O SupportDesk AI é um protótipo de triagem de chamados. Ele sugere qual equipe deve atender o cliente, com que urgência e o que responder. Quem revisa a mensagem e decide se ela pode ser enviada é o atendente.
 
-O protótipo consulta o modelo uma vez para descobrir a categoria e outra para definir a prioridade. As duas chamadas recebem a mesma mensagem, que ainda aparece inteira no log. Vamos obter as duas decisões e uma sugestão de resposta em uma única chamada. Como o modelo não consulta o rastreamento da entrega, a revisão continua com o atendente.
+Imagine receber este chamado. “Meu pedido deveria ter chegado ontem. Viajo amanhã e preciso dele antes de sair.” Como deixar claro que o caso é urgente sem prometer uma entrega que o sistema não consegue confirmar?
+
+O protótipo faz duas chamadas ao modelo e imprime a mensagem do cliente. Vamos testar se uma única chamada resolve a triagem sem expor o texto nos logs.
 
 ## Arquitetura e fluxo da requisição
 
@@ -55,7 +57,9 @@ O protótipo consulta o modelo uma vez para descobrir a categoria e outra para d
 ├─ 📄 [`starter/check_review.py`](starter/check_review.py) — testes de regressão<br>
 └─ 📄 [`code/stack.js`](code/stack.js) — infraestrutura em CDK
 
-☁️ **O que será criado** · `lab.py deploy` — O API Gateway recebe chamados, a Lambda usa o Bedrock para classificá-los e o DynamoDB guarda as decisões.
+☁️ **O que vamos criar na AWS?**
+
+A implantação começa com `lab.py deploy`. O API Gateway recebe chamados, a Lambda usa o Bedrock para classificá-los e o DynamoDB guarda as decisões.
 
 No computador, abra um terminal e crie duas cópias descartáveis. Cada ferramenta vai receber o mesmo arquivo, sem acesso à resposta de referência. No Windows, use o Git Bash.
 
